@@ -1,3 +1,5 @@
+import pytest
+
 import src.pipeline as pipeline
 from src.generator import build_context
 
@@ -43,6 +45,7 @@ def test_cited_flag_matches_citations(monkeypatch):
     assert all(not s["cited"] for s in r["sources"][1:])
 
 
+@pytest.mark.live
 def test_live_gemini_answer():
     r = pipeline.answer("Does aspirin reduce the risk of heart disease?")
     assert r["used_llm"] is True
