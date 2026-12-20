@@ -1,0 +1,9 @@
+google-genai
+sentence-transformers
+datasets
+pandas
+numpy
+faiss-cpu
+streamlit
+python-dotenv
+pytest
