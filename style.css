@@ -1,0 +1,43 @@
+.block-container { max-width: 760px; padding-top: 2.5rem; }
+header[data-testid="stHeader"] { background: transparent; }
+[data-testid="stToolbar"], #MainMenu, footer { display: none; }
+
+h1 { font-weight: 800 !important; letter-spacing: -0.5px; margin-bottom: 0; }
+.sub { color: #6b8294; margin: 0 0 1.4rem; }
+
+.stTextInput input {
+  border-radius: 12px; padding: .8rem 1rem; font-size: 1.02rem;
+  border: 1.5px solid #d3e3e8; background: #fff;
+}
+.stTextInput input:focus { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20,184,166,.15); }
+.stButton > button { border-radius: 12px; min-height: 3rem; white-space: normal; }
+button[data-testid="stBaseButton-secondary"] {
+  background: #fff; border: 1.5px solid #d3e3e8; font-size: .82rem; min-height: 3.2rem;
+}
+button[data-testid="stBaseButton-secondary"]:hover { border-color: #14b8a6; color: #0f766e; }
+
+[data-testid="stAlert"] { border-radius: 12px; padding: .5rem .9rem; font-size: .85rem; }
+
+.asked { color: #6b8294; font-size: .85rem; margin: 1.4rem 0 .2rem; }
+.st-key-answer_card {
+  background: #fff; border: 1px solid #d3e3e8; border-radius: 16px;
+  padding: 1.2rem 1.4rem .6rem; box-shadow: 0 4px 18px rgba(11,37,69,.05);
+}
+.chips { margin: .9rem 0 .4rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.chips .lbl { font-size: .8rem; color: #6b8294; }
+.chip {
+  display: inline-flex; gap: .4rem; align-items: center; text-decoration: none;
+  font-size: .82rem; font-weight: 600; color: #0f766e; background: #e6f4f4;
+  border: 1px solid #bfe3e0; padding: .25rem .7rem; border-radius: 99px;
+}
+a.chip:hover { background: #d5eeec; }
+.chip b {
+  background: #0f766e; color: #fff; width: 1.25rem; height: 1.25rem; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; font-size: .72rem;
+}
+
+.psg { border-left: 4px solid #14b8a6; background: #fff; border-radius: 8px;
+       padding: .55rem .85rem; margin: .55rem 0; font-size: .85rem; }
+.psg.dropped { border-left-color: #e29b2f; background: #fffaf2; }
+.psg .h { font-size: .74rem; color: #6b8294; margin-bottom: .25rem; }
+.psg a { color: #0f766e; font-weight: 600; text-decoration: none; }
