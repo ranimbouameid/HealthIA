@@ -21,8 +21,8 @@ EMPTY = (
 )
 
 
-def answer(question):
-    retrieved = retrieve(question)
+def answer(question, sources=None):
+    retrieved = retrieve(question, sources=sources)
     relevant = [p for p in retrieved if p["score"] >= MIN_SCORE]
 
     if not relevant:
@@ -33,12 +33,12 @@ def answer(question):
 
     # Numéros réellement cités par Gemini dans sa réponse : [1], [2]...
     cited = {int(n) for n in re.findall(r"\[(\d+)\]", text)}
-    sources = [
+    src = [
         {"n": i, "source": p["source"], "url": p["url"],
          "score": p["score"], "cited": i in cited}
         for i, p in enumerate(relevant, start=1)
     ]
-    return {"answer": text, "sources": sources, "retrieved": retrieved,
+    return {"answer": text, "sources": src, "retrieved": retrieved,
             "used_llm": True, "disclaimer": DISCLAIMER}
 
 

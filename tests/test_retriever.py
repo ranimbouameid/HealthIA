@@ -22,3 +22,11 @@ def test_on_topic_question_scores_higher_than_off_topic():
         on_topic = json.loads(f.readline())["question"]
     off_topic = "How do I bake sourdough bread at home?"
     assert retrieve(on_topic)[0]["score"] > retrieve(off_topic)[0]["score"]
+
+
+def test_source_filter_keeps_only_requested_source():
+    results = retrieve("Does aspirin reduce the risk of heart disease?",
+                       sources=["PubMedQA"])
+    assert len(results) == TOP_K
+    assert all(r["source"] == "PubMedQA" for r in results)
+    assert [r["rank"] for r in results] == list(range(1, TOP_K + 1))
