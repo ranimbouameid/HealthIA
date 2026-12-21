@@ -1,10 +1,13 @@
 import sys
+from collections import defaultdict
 from functools import lru_cache
 
 from sentence_transformers import SentenceTransformer
 
 from src.config import EMBEDDING_MODEL, TOP_K
 from src.embeddings import load_index, load_passages
+
+PUBMED_PREFIX = "https://pubmed.ncbi.nlm.nih.gov/"
 
 
 @lru_cache(maxsize=1)
@@ -13,10 +16,37 @@ def _resources():
     return SentenceTransformer(EMBEDDING_MODEL), load_index(), load_passages()
 
 
-def retrieve(question, k=TOP_K, sources=None):
+@lru_cache(maxsize=1)
+def _abstracts():
+    """Pour chaque article PubMed : son texte complet (morceaux recollés)."""
+    _, _, passages = _resources()
+    parts = defaultdict(list)
+    for p in passages:
+        if p["url"].startswith(PUBMED_PREFIX):
+            parts[p["url"]].append((p["chunk_index"], p["text"]))
+    return {url: " ".join(t for _, t in sorted(chunks)) for url, chunks in parts.items()}
+
+
+def _expand_abstracts(results):
+    """Remplace chaque morceau PubMed par l'article entier, sans doublon."""
+    texts = _abstracts()
+    merged, seen = [], set()
+    for p in results:
+        url = p["url"]
+        if url in texts:
+            if url in seen:
+                continue
+            seen.add(url)
+            p = {**p, "text": texts[url]}
+        merged.append(p)
+    return [{**p, "rank": i} for i, p in enumerate(merged, start=1)]
+
+
+def retrieve(question, k=TOP_K, sources=None, whole_abstracts=False):
     """Renvoie les k passages les plus proches, du meilleur au moins bon.
 
     sources : liste de noms de jeux de données autorisés (None = tous).
+    whole_abstracts : remplace les morceaux d'articles PubMed par l'article entier.
     """
     model, index, passages = _resources()
     query = model.encode([question], normalize_embeddings=True).astype("float32")
@@ -35,7 +65,7 @@ def retrieve(question, k=TOP_K, sources=None):
         results.append({"rank": len(results) + 1, "score": float(score), **p})
         if len(results) == k:
             break
-    return results
+    return _expand_abstracts(results) if whole_abstracts else results
 
 
 if __name__ == "__main__":

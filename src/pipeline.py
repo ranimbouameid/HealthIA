@@ -22,7 +22,7 @@ EMPTY = (
 
 
 def answer(question, sources=None):
-    retrieved = retrieve(question, sources=sources)
+    retrieved = retrieve(question, sources=sources, whole_abstracts=True)
     relevant = [p for p in retrieved if p["score"] >= MIN_SCORE]
 
     if not relevant:
