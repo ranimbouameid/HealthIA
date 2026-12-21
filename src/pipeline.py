@@ -4,6 +4,7 @@ import sys
 from src.config import MIN_SCORE
 from src.generator import generate
 from src.retriever import retrieve
+from src.safety import SAFETY_MESSAGES, check_safety
 
 DISCLAIMER = (
     "Information à titre éducatif, qui ne remplace pas l'avis d'un professionnel "
@@ -20,6 +21,12 @@ EMPTY = (
     "déclencher). Essayez de reformuler la question."
 )
 
+ABSTAIN = re.compile(
+    r"no information|not enough information|insufficient information|"
+    r"do(es)? not (contain|provide|mention|address|include|explicitly)|no mention",
+    re.I,
+)
+
 
 def extract_citations(text):
     """Numéros cités dans un texte, aux formats [1], [2][3] et [1, 2]."""
@@ -29,24 +36,52 @@ def extract_citations(text):
     return nums
 
 
+def clean_citations(text, n):
+    """Supprime les numéros de citation qui n'existent pas (> n)."""
+    def fix(m):
+        space, body = m.group(1), m.group(2)
+        nums = [int(x) for x in re.findall(r"\d+", body)]
+        keep = [x for x in nums if 1 <= x <= n]
+        if len(keep) == len(nums):
+            return m.group(0)
+        if not keep:
+            return ""
+        return f"{space}[{', '.join(map(str, keep))}]"
+    return re.sub(r"(\s?)\[([\d,\s]+)\]", fix, text)
+
+
+def is_abstention(text):
+    """Vrai si la PREMIÈRE phrase dit que les passages ne répondent pas."""
+    first = re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0]
+    return bool(ABSTAIN.search(first))
+
+
 def answer(question, sources=None):
+    flag = check_safety(question)
+    if flag:
+        return {"answer": SAFETY_MESSAGES[flag], "sources": [], "retrieved": [],
+                "used_llm": False, "disclaimer": DISCLAIMER,
+                "abstained": False, "safety": flag}
+
     retrieved = retrieve(question, sources=sources, whole_abstracts=True)
     relevant = [p for p in retrieved if p["score"] >= MIN_SCORE]
 
     if not relevant:
         return {"answer": NO_INFO, "sources": [], "retrieved": retrieved,
-                "used_llm": False, "disclaimer": DISCLAIMER}
+                "used_llm": False, "disclaimer": DISCLAIMER,
+                "abstained": False, "safety": None}
 
-    text = generate(question, relevant) or EMPTY
-
-    cited = extract_citations(text)
+    text = clean_citations(generate(question, relevant) or EMPTY, len(relevant))
+    abstained = is_abstention(text)
+    cited = set() if abstained else extract_citations(text)
     src = [
         {"n": i, "source": p["source"], "url": p["url"],
          "score": p["score"], "cited": i in cited}
         for i, p in enumerate(relevant, start=1)
     ]
     return {"answer": text, "sources": src, "retrieved": retrieved,
-            "used_llm": True, "disclaimer": DISCLAIMER}
+            "used_llm": True, "disclaimer": DISCLAIMER,
+            "abstained": abstained, "safety": None}
 
 
 if __name__ == "__main__":

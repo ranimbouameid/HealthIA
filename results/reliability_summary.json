@@ -3,8 +3,8 @@
   "refused_by_threshold": 6,
   "answered": 34,
   "verdicts": {
-    "abstained": 24,
-    "supported": 10
+    "abstained": 28,
+    "supported": 6
   },
   "faithful": {
     "rate": 1.0,
@@ -13,11 +13,11 @@
       1.0
     ]
   },
-  "sentence_coverage": 0.6440476190476191,
+  "sentence_coverage": 0.7916666666666666,
   "with_citation": [
-    10,
-    10
+    6,
+    6
   ],
-  "invalid_citations": 1,
-  "latency_used_median_s": 1.9403215999991517
+  "invalid_citations": 0,
+  "latency_used_median_s": 3.7142741499992553
 }
