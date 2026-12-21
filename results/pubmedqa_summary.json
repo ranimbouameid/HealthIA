@@ -1,0 +1,32 @@
+{
+  "n": 20,
+  "baseline": 0.65,
+  "baseline_class": "yes",
+  "no_rag": {
+    "accuracy": 0.55,
+    "ci95": [
+      0.3420820083075997,
+      0.7418049791429071
+    ],
+    "macro_f1": 0.2528735632183908,
+    "unreadable": 0,
+    "refused": 0
+  },
+  "rag": {
+    "accuracy": 0.45,
+    "ci95": [
+      0.25819502085709295,
+      0.6579179916924003
+    ],
+    "macro_f1": 0.3703703703703704,
+    "unreadable": 0,
+    "refused": 0
+  },
+  "rag_gold_in_context": {
+    "n": 19,
+    "accuracy": 0.47368421052631576
+  },
+  "mcnemar_p": 0.6875,
+  "only_rag_correct": 2,
+  "only_plain_correct": 4
+}
