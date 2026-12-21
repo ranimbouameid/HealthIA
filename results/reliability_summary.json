@@ -1,0 +1,23 @@
+{
+  "n": 40,
+  "refused_by_threshold": 6,
+  "answered": 34,
+  "verdicts": {
+    "abstained": 24,
+    "supported": 10
+  },
+  "faithful": {
+    "rate": 1.0,
+    "ci95": [
+      0.8984820937803899,
+      1.0
+    ]
+  },
+  "sentence_coverage": 0.6440476190476191,
+  "with_citation": [
+    10,
+    10
+  ],
+  "invalid_citations": 1,
+  "latency_used_median_s": 1.9403215999991517
+}
