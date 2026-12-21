@@ -1,0 +1,28 @@
+{
+  "min_score": 0.3,
+  "top_k": 4,
+  "results": [
+    {
+      "dataset": "MedicationQA",
+      "n_questions": 640,
+      "n_without_gold": 49,
+      "recall@1": 0.7359375,
+      "recall@4": 0.934375,
+      "recall@10": 0.9765625,
+      "mrr": 0.8271341765873016,
+      "refused_wrongly": 0.0,
+      "latency_ms": 12.399666666669873
+    },
+    {
+      "dataset": "PubMedQA",
+      "n_questions": 1000,
+      "n_without_gold": 0,
+      "recall@1": 0.961,
+      "recall@4": 0.989,
+      "recall@10": 0.994,
+      "mrr": 0.974031746031746,
+      "refused_wrongly": 0.003,
+      "latency_ms": 15.743366666659615
+    }
+  ]
+}
