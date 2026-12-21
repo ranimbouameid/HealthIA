@@ -14,4 +14,4 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 TOP_K = 4
-MIN_SCORE = 0.30
+MIN_SCORE = 0.35

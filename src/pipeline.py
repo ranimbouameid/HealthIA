@@ -21,6 +21,14 @@ EMPTY = (
 )
 
 
+def extract_citations(text):
+    """Numéros cités dans un texte, aux formats [1], [2][3] et [1, 2]."""
+    nums = set()
+    for group in re.findall(r"\[([\d,\s]+)\]", text):
+        nums.update(int(x) for x in re.findall(r"\d+", group))
+    return nums
+
+
 def answer(question, sources=None):
     retrieved = retrieve(question, sources=sources, whole_abstracts=True)
     relevant = [p for p in retrieved if p["score"] >= MIN_SCORE]
@@ -31,8 +39,7 @@ def answer(question, sources=None):
 
     text = generate(question, relevant) or EMPTY
 
-    # Numéros réellement cités par Gemini dans sa réponse : [1], [2]...
-    cited = {int(n) for n in re.findall(r"\[(\d+)\]", text)}
+    cited = extract_citations(text)
     src = [
         {"n": i, "source": p["source"], "url": p["url"],
          "score": p["score"], "cited": i in cited}

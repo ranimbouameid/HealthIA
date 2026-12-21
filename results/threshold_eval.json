@@ -1,0 +1,47 @@
+{
+  "current": 0.3,
+  "accepted_share": {
+    "0.2": {
+      "Hors sujet": 0.6333333333333333,
+      "HealthSearchQA": 0.9987325728770595,
+      "MedicationQA": 1.0,
+      "PubMedQA": 1.0
+    },
+    "0.25": {
+      "Hors sujet": 0.3,
+      "HealthSearchQA": 0.9952471482889734,
+      "MedicationQA": 0.9985486211901307,
+      "PubMedQA": 0.999
+    },
+    "0.3": {
+      "Hors sujet": 0.13333333333333333,
+      "HealthSearchQA": 0.9721166032953105,
+      "MedicationQA": 0.9970972423802612,
+      "PubMedQA": 0.997
+    },
+    "0.35": {
+      "Hors sujet": 0.03333333333333333,
+      "HealthSearchQA": 0.89702154626109,
+      "MedicationQA": 0.9941944847605225,
+      "PubMedQA": 0.997
+    },
+    "0.4": {
+      "Hors sujet": 0.0,
+      "HealthSearchQA": 0.7256020278833967,
+      "MedicationQA": 0.9811320754716981,
+      "PubMedQA": 0.995
+    },
+    "0.45": {
+      "Hors sujet": 0.0,
+      "HealthSearchQA": 0.4534220532319392,
+      "MedicationQA": 0.9593613933236574,
+      "PubMedQA": 0.99
+    },
+    "0.5": {
+      "Hors sujet": 0.0,
+      "HealthSearchQA": 0.2332065906210393,
+      "MedicationQA": 0.9201741654571843,
+      "PubMedQA": 0.977
+    }
+  }
+}

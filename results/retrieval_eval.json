@@ -1,5 +1,5 @@
 {
-  "min_score": 0.3,
+  "min_score": 0.35,
   "top_k": 4,
   "results": [
     {
@@ -10,8 +10,8 @@
       "recall@4": 0.934375,
       "recall@10": 0.9765625,
       "mrr": 0.8271341765873016,
-      "refused_wrongly": 0.0,
-      "latency_ms": 12.399666666669873
+      "refused_wrongly": 0.0015625,
+      "latency_ms": 11.798443333342826
     },
     {
       "dataset": "PubMedQA",
@@ -22,7 +22,7 @@
       "recall@10": 0.994,
       "mrr": 0.974031746031746,
       "refused_wrongly": 0.003,
-      "latency_ms": 15.743366666659615
+      "latency_ms": 14.181866666573722
     }
   ]
 }
