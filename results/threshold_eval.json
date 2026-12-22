@@ -1,47 +1,47 @@
 {
-  "current": 0.3,
+  "current": 0.35,
   "accepted_share": {
     "0.2": {
-      "Hors sujet": 0.6333333333333333,
-      "HealthSearchQA": 0.9987325728770595,
+      "Hors sujet": 0.8666666666666667,
+      "HealthSearchQA": 1.0,
       "MedicationQA": 1.0,
       "PubMedQA": 1.0
     },
     "0.25": {
-      "Hors sujet": 0.3,
-      "HealthSearchQA": 0.9952471482889734,
-      "MedicationQA": 0.9985486211901307,
-      "PubMedQA": 0.999
+      "Hors sujet": 0.5,
+      "HealthSearchQA": 0.9980988593155894,
+      "MedicationQA": 1.0,
+      "PubMedQA": 1.0
     },
     "0.3": {
-      "Hors sujet": 0.13333333333333333,
-      "HealthSearchQA": 0.9721166032953105,
-      "MedicationQA": 0.9970972423802612,
-      "PubMedQA": 0.997
+      "Hors sujet": 0.23333333333333334,
+      "HealthSearchQA": 0.9949302915082383,
+      "MedicationQA": 0.9985486211901307,
+      "PubMedQA": 0.998
     },
     "0.35": {
-      "Hors sujet": 0.03333333333333333,
-      "HealthSearchQA": 0.89702154626109,
-      "MedicationQA": 0.9941944847605225,
-      "PubMedQA": 0.997
+      "Hors sujet": 0.16666666666666666,
+      "HealthSearchQA": 0.9873257287705957,
+      "MedicationQA": 0.9956458635703919,
+      "PubMedQA": 0.998
     },
     "0.4": {
-      "Hors sujet": 0.0,
-      "HealthSearchQA": 0.7256020278833967,
-      "MedicationQA": 0.9811320754716981,
-      "PubMedQA": 0.995
+      "Hors sujet": 0.06666666666666667,
+      "HealthSearchQA": 0.9740177439797212,
+      "MedicationQA": 0.9854862119013063,
+      "PubMedQA": 0.996
     },
     "0.45": {
       "Hors sujet": 0.0,
-      "HealthSearchQA": 0.4534220532319392,
-      "MedicationQA": 0.9593613933236574,
-      "PubMedQA": 0.99
+      "HealthSearchQA": 0.9328263624841572,
+      "MedicationQA": 0.9622641509433962,
+      "PubMedQA": 0.991
     },
     "0.5": {
       "Hors sujet": 0.0,
-      "HealthSearchQA": 0.2332065906210393,
-      "MedicationQA": 0.9201741654571843,
-      "PubMedQA": 0.977
+      "HealthSearchQA": 0.8532953105196451,
+      "MedicationQA": 0.93033381712627,
+      "PubMedQA": 0.986
     }
   }
 }

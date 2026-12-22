@@ -1,23 +1,23 @@
 {
   "n": 40,
-  "refused_by_threshold": 6,
-  "answered": 34,
+  "refused_by_threshold": 0,
+  "answered": 40,
   "verdicts": {
-    "abstained": 28,
-    "supported": 6
+    "abstained": 14,
+    "supported": 26
   },
   "faithful": {
     "rate": 1.0,
     "ci95": [
-      0.8984820937803899,
+      0.9123754607496077,
       1.0
     ]
   },
-  "sentence_coverage": 0.7916666666666666,
+  "sentence_coverage": 0.8853757353757353,
   "with_citation": [
-    6,
-    6
+    26,
+    26
   ],
   "invalid_citations": 0,
-  "latency_used_median_s": 3.7142741499992553
+  "latency_used_median_s": 3.617490150005324
 }

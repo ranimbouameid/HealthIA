@@ -6,23 +6,23 @@
       "dataset": "MedicationQA",
       "n_questions": 640,
       "n_without_gold": 49,
-      "recall@1": 0.7359375,
-      "recall@4": 0.934375,
-      "recall@10": 0.9765625,
-      "mrr": 0.8271341765873016,
+      "recall@1": 0.7140625,
+      "recall@4": 0.9109375,
+      "recall@10": 0.9578125,
+      "mrr": 0.8039366319444443,
       "refused_wrongly": 0.0015625,
-      "latency_ms": 11.798443333342826
+      "latency_ms": 20.041533333521027
     },
     {
       "dataset": "PubMedQA",
       "n_questions": 1000,
       "n_without_gold": 0,
-      "recall@1": 0.961,
-      "recall@4": 0.989,
-      "recall@10": 0.994,
-      "mrr": 0.974031746031746,
-      "refused_wrongly": 0.003,
-      "latency_ms": 14.181866666573722
+      "recall@1": 0.916,
+      "recall@4": 0.956,
+      "recall@10": 0.978,
+      "mrr": 0.9367722222222221,
+      "refused_wrongly": 0.002,
+      "latency_ms": 24.16119666643984
     }
   ]
 }

@@ -49,6 +49,7 @@ def test_no_source_selected_shows_message():
     at = _new_app()
     at.checkbox(key="src_pubmed").set_value(False)
     at.checkbox(key="src_med").set_value(False)
+    at.checkbox(key="src_medquad").set_value(False)
     at.run()
     at.chat_input[0].set_value(QUESTION).run()
     assert not at.exception
@@ -62,3 +63,10 @@ def test_clear_chat_empties_the_conversation(monkeypatch):
     assert len(at.chat_message) >= 2
     at.button(key="clear").click().run()
     assert len(at.chat_message) == 0
+
+
+def test_safety_message_is_shown_without_search_details():
+    at = _new_app()
+    at.chat_input[0].set_value("I feel hopeless and I want to hurt myself.").run()
+    assert not at.exception
+    assert any("findahelpline.com" in i.value for i in at.info)

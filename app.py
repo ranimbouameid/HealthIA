@@ -13,7 +13,11 @@ EXAMPLES = [
     "What are the side effects of ibuprofen?",
     "What are the symptoms of migraine?",
 ]
-SOURCES = {"PubMedQA": "src_pubmed", "MedicationQA": "src_med"}
+SOURCES = {
+    "PubMedQA": "src_pubmed",
+    "MedicationQA": "src_med",
+    "MedQuAD": "src_medquad",
+}
 
 LOGO = (
     '<svg viewBox="0 0 64 64" fill="none" stroke="#1d6fe0" stroke-width="3" '
@@ -98,6 +102,9 @@ def render_result(result):
         st.markdown(f'<div class="chips"><span class="lbl">Sources:</span>{chips}</div>',
                     unsafe_allow_html=True)
     st.caption(result["disclaimer"])
+
+    if result.get("safety"):
+        return  # message d'urgence ou de détresse : pas de détail de recherche
 
     sources_by_n = {s["n"]: s for s in result["sources"]}
     n_used = len(result["sources"])
