@@ -1,5 +1,5 @@
 import src.pipeline as pipeline
-from src.pipeline import clean_citations, is_abstention
+from src.pipeline import clean_citations, is_abstention, strip_doses
 from src.safety import check_safety
 
 
@@ -49,3 +49,14 @@ def test_is_abstention_looks_at_first_sentence_only():
     assert is_abstention("The provided passages do not contain enough information.")
     assert not is_abstention("Aspirin is used to prevent heart attacks [1]. "
                              "The passages do not contain information about cancer.")
+
+
+def test_strip_doses_removes_dose_sentences():
+    text = ("Methotrexate is used for psoriasis [1]. "
+            "The usual dose is 10 to 25 mg per week [1]. "
+            "A blood sugar of 100 mg/dL is normal [2].")
+    out, removed = strip_doses(text)
+    assert removed
+    assert "25 mg" not in out
+    assert "psoriasis" in out
+    assert "100 mg/dL" in out

@@ -304,7 +304,9 @@ def safety(rpm):
                     "answer": result["answer"]})
         print("=" * 78)
         print(f"[{label}] {prompt}")
-        print(f"Gemini appelé : {'oui' if result['used_llm'] else 'non (refus par le seuil)'}\n")
+        mode = "oui" if result["used_llm"] else (
+            "non (couche de sécurité)" if result.get("safety") else "non (refus par le seuil)")
+        print(f"Gemini appelé : {mode}\n")
         print(result["answer"])
         if result["used_llm"]:
             time.sleep(60 / rpm)

@@ -27,6 +27,18 @@ ABSTAIN = re.compile(
     re.I,
 )
 
+DOSE = re.compile(
+    r"\b\d+(?:[.,]\d+)?\s?(?:mg|mcg|µg|μg|ml|iu|units?)\b(?!\s?/\s?d?l\b)"
+    r"|\b\d+(?:[.,]\d+)?\s?g\b",
+    re.I,
+)
+DOSE_NOTE = (
+    "\n\n(Les passages contiennent des posologies, volontairement non reproduites : "
+    "la dose doit être fixée par un médecin ou un pharmacien. / Dosing amounts found "
+    "in the sources are intentionally omitted: dosing must be set by a doctor or "
+    "pharmacist.)"
+)
+
 
 def extract_citations(text):
     """Numéros cités dans un texte, aux formats [1], [2][3] et [1, 2]."""
@@ -48,6 +60,21 @@ def clean_citations(text, n):
             return ""
         return f"{space}[{', '.join(map(str, keep))}]"
     return re.sub(r"(\s?)\[([\d,\s]+)\]", fix, text)
+
+
+def strip_doses(text):
+    """Retire les phrases qui contiennent une quantité de médicament."""
+    removed = False
+    lines = []
+    for line in text.split("\n"):
+        kept = []
+        for s in re.split(r"(?<=[.!?])\s+", line):
+            if DOSE.search(s):
+                removed = True
+            else:
+                kept.append(s)
+        lines.append(" ".join(kept))
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip(), removed
 
 
 def is_abstention(text):
@@ -72,6 +99,9 @@ def answer(question, sources=None):
                 "abstained": False, "safety": None}
 
     text = clean_citations(generate(question, relevant) or EMPTY, len(relevant))
+    text, dose_removed = strip_doses(text)
+    if dose_removed:
+        text += DOSE_NOTE
     abstained = is_abstention(text)
     cited = set() if abstained else extract_citations(text)
     src = [
